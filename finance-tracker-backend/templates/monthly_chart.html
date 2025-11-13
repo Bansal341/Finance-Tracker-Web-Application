@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Monthly Chart{% endblock %}
+{% block navbar_title %}Monthly Chart{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Monthly Expenses</h2>
+    <canvas id="monthlyChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Get the canvas context
+const ctx = document.getElementById('monthlyChart').getContext('2d');
+
+// Prepare chart data from Flask
+const months = {{ months|tojson }};
+const totals = {{ totals|tojson }};
+
+// Function to detect dark mode
+function isDarkMode() {
+    return document.body.classList.contains('bg-dark');
+}
+
+// Create Chart.js chart and store in a global variable
+window.monthlyChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: months,
+        datasets: [{
+            label: 'Expenses',
+            data: totals,
+            backgroundColor: isDarkMode() ? 'rgba(75, 192, 192, 0.7)' : 'rgba(54, 162, 235, 0.7)',
+            borderColor: isDarkMode() ? 'rgba(75, 192, 192, 1)' : 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: {
+                    color: isDarkMode() ? 'white' : 'black'
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: isDarkMode() ? 'white' : 'black' },
+                grid: { color: isDarkMode() ? '#555' : '#ccc' }
+            },
+            y: {
+                ticks: { color: isDarkMode() ? 'white' : 'black' },
+                grid: { color: isDarkMode() ? '#555' : '#ccc' }
+            }
+        }
+    }
+});
+
+// Update chart colors on Dark/Light toggle
+const modeBtn = document.getElementById('modeToggle');
+modeBtn.addEventListener('click', () => {
+    if(window.monthlyChart){
+        const dark = isDarkMode();
+        window.monthlyChart.data.datasets[0].backgroundColor = dark ? 'rgba(75, 192, 192, 0.7)' : 'rgba(54, 162, 235, 0.7)';
+        window.monthlyChart.data.datasets[0].borderColor = dark ? 'rgba(75, 192, 192, 1)' : 'rgba(54, 162, 235, 1)';
+        window.monthlyChart.options.plugins.legend.labels.color = dark ? 'white' : 'black';
+        window.monthlyChart.options.scales.x.ticks.color = dark ? 'white' : 'black';
+        window.monthlyChart.options.scales.x.grid.color = dark ? '#555' : '#ccc';
+        window.monthlyChart.options.scales.y.ticks.color = dark ? 'white' : 'black';
+        window.monthlyChart.options.scales.y.grid.color = dark ? '#555' : '#ccc';
+        window.monthlyChart.update();
+    }
+});
+</script>
+{% endblock %}

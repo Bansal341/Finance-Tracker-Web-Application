@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}View Incomes{% endblock %}
+{% block content %}
+
+<h2 class="mb-3 text-center">View Income</h2>
+
+<form method="get" action="{{ url_for('view_income') }}" class="row g-2 mb-4">
+  <div class="col-md-3">
+    <input type="text" name="search" class="form-control" placeholder="Search..." value="{{ search }}">
+  </div>
+  <div class="col-md-2">
+    <select name="source" class="form-select">
+      <option value="">All Sources</option>
+      {% for s in sources %}
+      <option value="{{ s['source'] }}" {% if s['source'] == source %}selected{% endif %}>{{ s['source'] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <input type="date" name="start_date" class="form-control" value="{{ start_date }}">
+  </div>
+  <div class="col-md-2">
+    <input type="date" name="end_date" class="form-control" value="{{ end_date }}">
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-primary w-100" type="submit">Filter</button>
+  </div>
+</form>
+
+<table class="table table-bordered table-striped text-center">
+  <thead class="table-success">
+    <tr>
+      <th>Date</th>
+      <th>Source</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for income in incomes %}
+    <tr>
+      <td>{{ income['date'] }}</td>
+      <td>{{ income['source'] }}</td>
+      <td>₹{{ income['amount'] }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">No incomes found</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Add Income</h2>
+    <form method="POST" action="/add_income">
+        <div class="mb-3">
+            <label for="name" class="form-label">Income Name</label>
+            <input type="text" class="form-control" id="name" name="name" placeholder="e.g. Salary" required>
+        </div>
+        <div class="mb-3">
+            <label for="date" class="form-label">Date</label>
+            <input type="date" class="form-control" id="date" name="date" required>
+        </div>
+        <div class="mb-3">
+            <label for="source" class="form-label">Source</label>
+            <input type="text" class="form-control" id="source" name="source" placeholder="e.g. Company XYZ" required>
+        </div>
+        <div class="mb-3">
+            <label for="amount" class="form-label">Amount</label>
+            <input type="number" class="form-control" id="amount" name="amount" placeholder="e.g. 10000" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Income</button>
+    </form>
+</div>
+{% endblock %}
